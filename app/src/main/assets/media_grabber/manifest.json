@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "name": "Drift Media Grabber",
+  "version": "1.0.0",
+  "description": "Built-in playing media detector for Drift Vault.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "media-grabber@drift.vault"
+    }
+  },
+  "permissions": [
+    "<all_urls>",
+    "webRequest",
+    "nativeMessaging",
+    "geckoViewAddons",
+    "tabs"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

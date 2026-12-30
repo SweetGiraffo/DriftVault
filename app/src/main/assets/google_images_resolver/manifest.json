@@ -1,0 +1,54 @@
+{
+  "manifest_version": 2,
+  "name": "Drift Google Images Resolver",
+  "version": "1.0.0",
+  "description": "Resolves full-resolution original image URLs on Google Images for Drift Vault.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "google-images-resolver@drift.vault"
+    }
+  },
+  "permissions": [
+    "nativeMessaging",
+    "geckoViewAddons",
+    "tabs"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.google.com/*",
+        "*://*.google.co.in/*",
+        "*://*.google.co.uk/*",
+        "*://*.google.ca/*",
+        "*://*.google.com.au/*",
+        "*://*.google.de/*",
+        "*://*.google.fr/*",
+        "*://*.google.es/*",
+        "*://*.google.it/*",
+        "*://*.google.co.jp/*",
+        "*://*.google.com.br/*",
+        "*://*.google.nl/*",
+        "*://*.google.pl/*",
+        "*://*.google.se/*",
+        "*://*.google.no/*",
+        "*://*.google.ch/*",
+        "*://*.google.at/*",
+        "*://*.google.be/*",
+        "*://*.google.com.mx/*",
+        "*://*.google.com.sg/*",
+        "*://*.google.com.hk/*",
+        "*://*.google.co.kr/*",
+        "*://*.google.co.nz/*",
+        "*://*.google.co.za/*",
+        "*://*.google.com.tr/*",
+        "*://*.google.ae/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
